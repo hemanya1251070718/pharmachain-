@@ -1,0 +1,468 @@
+[
+    {
+        "index": 0,
+        "timestamp": "2026-04-04 13:33:33",
+        "data": {
+            "type": "GENESIS",
+            "message": "Genesis Block"
+        },
+        "previous_hash": "0000",
+        "hash": "b4dd999862127140822c0a3b1d18ae1d1add4166f500443fc99589dec5b7823c"
+    },
+    {
+        "index": 1,
+        "timestamp": "2026-04-04 13:33:33",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-50A6D275",
+            "name": "Paracetamol",
+            "batch": "B001",
+            "mfg_date": "2026-04-01",
+            "expiry": "2028-04-01",
+            "manufacturer": "Sun Pharma"
+        },
+        "previous_hash": "b4dd999862127140822c0a3b1d18ae1d1add4166f500443fc99589dec5b7823c",
+        "hash": "52b9ba16d110889b4dd2d3e7179606a95f52e3b82b1f6d9c43c539f278c7df5d"
+    },
+    {
+        "index": 2,
+        "timestamp": "2026-04-04 13:33:33",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-50A6D275",
+            "stage": "DISTRIBUTOR",
+            "location": "Delhi",
+            "handler": "ABC Dist"
+        },
+        "previous_hash": "52b9ba16d110889b4dd2d3e7179606a95f52e3b82b1f6d9c43c539f278c7df5d",
+        "hash": "3ed86892efc55f883bea2bc4d4c0e7e445730e2db75b50d52fe661ef5a2e2149"
+    },
+    {
+        "index": 3,
+        "timestamp": "2026-04-22 04:02:44",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-534ECD84",
+            "name": "Dolo",
+            "batch": "MED23",
+            "mfg_date": "N/A",
+            "expiry": "N/A",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "3ed86892efc55f883bea2bc4d4c0e7e445730e2db75b50d52fe661ef5a2e2149",
+        "hash": "07467b9d3437bf7633bd4ca4ff92cdf820fcc93fd5cf66b4ce50d53f85b741d3"
+    },
+    {
+        "index": 4,
+        "timestamp": "2026-04-22 04:02:56",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-09F7BF99",
+            "name": "Dolo",
+            "batch": "MED23",
+            "mfg_date": "N/A",
+            "expiry": "N/A",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "07467b9d3437bf7633bd4ca4ff92cdf820fcc93fd5cf66b4ce50d53f85b741d3",
+        "hash": "c3245afd873054512227fdf4d0966f5f21788b534e48989e7b14ed9e6ace1816"
+    },
+    {
+        "index": 5,
+        "timestamp": "2026-04-22 04:03:05",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-8562E960",
+            "name": "Dolo",
+            "batch": "MED23",
+            "mfg_date": "N/A",
+            "expiry": "N/A",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "c3245afd873054512227fdf4d0966f5f21788b534e48989e7b14ed9e6ace1816",
+        "hash": "74995561a3bf129499c7faa9415c790ec804686a6066187f4ff9a0ce288fe387"
+    },
+    {
+        "index": 6,
+        "timestamp": "2026-04-22 04:04:01",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-6E64D599",
+            "name": "Dolo",
+            "batch": "MED23",
+            "mfg_date": "N/A",
+            "expiry": "N/A",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "74995561a3bf129499c7faa9415c790ec804686a6066187f4ff9a0ce288fe387",
+        "hash": "00cad86842315bb2165b572c8ca33e76322476c176a94a55c4e4e82432cde0b1"
+    },
+    {
+        "index": 7,
+        "timestamp": "2026-04-22 04:04:47",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-B2A0CEE1",
+            "name": "DOLO",
+            "batch": "MED24",
+            "mfg_date": "N/A",
+            "expiry": "N/A",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "00cad86842315bb2165b572c8ca33e76322476c176a94a55c4e4e82432cde0b1",
+        "hash": "7442b3d07fcf88e64bd9a6ee665c4ed36e8a4d5b08323898fd22eb13eed2263d"
+    },
+    {
+        "index": 8,
+        "timestamp": "2026-04-22 04:20:31",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-17851409",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "N/A",
+            "expiry": "N/A",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "7442b3d07fcf88e64bd9a6ee665c4ed36e8a4d5b08323898fd22eb13eed2263d",
+        "hash": "73c3bb58a0e96c4cbdf6ea2d017425b6680b2f1b548ff208886773370e242d40"
+    },
+    {
+        "index": 9,
+        "timestamp": "2026-04-22 04:20:55",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-17851409",
+            "stage": "Distributor",
+            "location": "Nashik",
+            "handler": "Hemanya"
+        },
+        "previous_hash": "73c3bb58a0e96c4cbdf6ea2d017425b6680b2f1b548ff208886773370e242d40",
+        "hash": "e0b48096ed28773db4d74f19140e9a85f30c9cd303c734a585c39e3df6240cc1"
+    },
+    {
+        "index": 10,
+        "timestamp": "2026-04-22 04:36:12",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-9BCB86D0",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "2026-04-11",
+            "expiry": "2026-04-30",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "e0b48096ed28773db4d74f19140e9a85f30c9cd303c734a585c39e3df6240cc1",
+        "hash": "92eb97114d531f827e4bb8d02373168d92a994aa20ec9d09c9df757657e5278b"
+    },
+    {
+        "index": 11,
+        "timestamp": "2026-04-22 04:36:56",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-9BCB86D0",
+            "stage": "Pharmacy",
+            "location": "Pune",
+            "handler": "Hemanya"
+        },
+        "previous_hash": "92eb97114d531f827e4bb8d02373168d92a994aa20ec9d09c9df757657e5278b",
+        "hash": "1e65e651cbfb916b9c2c07eb6cf16a00a1ecf5fa207f359844b26f7af7e1c168"
+    },
+    {
+        "index": 12,
+        "timestamp": "2026-04-22 05:23:10",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-57AAF650",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "2026-04-24",
+            "expiry": "2026-11-22",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "1e65e651cbfb916b9c2c07eb6cf16a00a1ecf5fa207f359844b26f7af7e1c168",
+        "hash": "ed99d7047deb8160e8e10fee5b8f8ced99c22fe20b88bed1a581586d1d0fcde1"
+    },
+    {
+        "index": 13,
+        "timestamp": "2026-04-22 05:24:15",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-57AAF650",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Hemanya"
+        },
+        "previous_hash": "ed99d7047deb8160e8e10fee5b8f8ced99c22fe20b88bed1a581586d1d0fcde1",
+        "hash": "9ba2fa47c7ee5d94789aa182e1bf26030a96707f26eeca6dd5a82aa226698a36"
+    },
+    {
+        "index": 14,
+        "timestamp": "2026-04-22 12:30:55",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-B6A03AB4",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "2026-04-11",
+            "expiry": "2026-04-30",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "9ba2fa47c7ee5d94789aa182e1bf26030a96707f26eeca6dd5a82aa226698a36",
+        "hash": "0133f597592ae680ba08b24b7861a1e147ad1a749afe0c30009fb0e7d7f66dd2"
+    },
+    {
+        "index": 15,
+        "timestamp": "2026-04-22 12:31:37",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-1C4F9B1E",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "2026-04-10",
+            "expiry": "2026-04-30",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "0133f597592ae680ba08b24b7861a1e147ad1a749afe0c30009fb0e7d7f66dd2",
+        "hash": "76f4efe8a8a7c2e24d4cf4e6db73e9f0668bad7797ec940ae5344b1d4e869e27"
+    },
+    {
+        "index": 16,
+        "timestamp": "2026-04-22 12:32:19",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-1C4F9B1E",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Vsaeh"
+        },
+        "previous_hash": "76f4efe8a8a7c2e24d4cf4e6db73e9f0668bad7797ec940ae5344b1d4e869e27",
+        "hash": "9acb7fac1364657a88361f74c5b16dc712b08684adee56834a28be12aaf4766b"
+    },
+    {
+        "index": 17,
+        "timestamp": "2026-04-22 12:32:49",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-1C4F9B1E",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Fgvvc"
+        },
+        "previous_hash": "9acb7fac1364657a88361f74c5b16dc712b08684adee56834a28be12aaf4766b",
+        "hash": "c90d53b5a71d94de7a677c2b70e597782246f94e31c8bc20292b83b92c88d7d7"
+    },
+    {
+        "index": 18,
+        "timestamp": "2026-04-22 12:38:47",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-BCCF2EB6",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "2026-04-04",
+            "expiry": "2026-04-16",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "c90d53b5a71d94de7a677c2b70e597782246f94e31c8bc20292b83b92c88d7d7",
+        "hash": "659cb70c2fbfeac84750eaa94fdedc6620b22b6b297ba322dc6d9552615dd291"
+    },
+    {
+        "index": 19,
+        "timestamp": "2026-04-22 12:39:23",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-BCCF2EB6",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Jyu"
+        },
+        "previous_hash": "659cb70c2fbfeac84750eaa94fdedc6620b22b6b297ba322dc6d9552615dd291",
+        "hash": "ebf1af6c8f9df89cbd3b46215d120579054d270cf18b86e484b3809f5dea4f6d"
+    },
+    {
+        "index": 20,
+        "timestamp": "2026-04-22 12:41:28",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-29C00F40",
+            "name": "Dolo",
+            "batch": "MED24",
+            "mfg_date": "2026-04-04",
+            "expiry": "2026-04-16",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "ebf1af6c8f9df89cbd3b46215d120579054d270cf18b86e484b3809f5dea4f6d",
+        "hash": "f0aef4ef75d093d085982660082e227bb9bd56895f388aaae43338ab24999e06"
+    },
+    {
+        "index": 21,
+        "timestamp": "2026-04-22 12:45:53",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-DA6D5F9D",
+            "name": "hj",
+            "batch": "77",
+            "mfg_date": "2026-04-01",
+            "expiry": "2029-11-14",
+            "manufacturer": "jk"
+        },
+        "previous_hash": "f0aef4ef75d093d085982660082e227bb9bd56895f388aaae43338ab24999e06",
+        "hash": "05569514b0649f435eeb43a1b58a53d311cdb93b29a6a8d211a30c9813c359b8"
+    },
+    {
+        "index": 22,
+        "timestamp": "2026-04-22 12:46:16",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-DA6D5F9D",
+            "stage": "PHARMACY",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Jyu"
+        },
+        "previous_hash": "05569514b0649f435eeb43a1b58a53d311cdb93b29a6a8d211a30c9813c359b8",
+        "hash": "d14fec8151378690315805ee0ff0a190cc222ee8163749217322495da2189a1d"
+    },
+    {
+        "index": 23,
+        "timestamp": "2026-04-22 12:51:18",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-35551C1E",
+            "name": "hj",
+            "batch": "77",
+            "mfg_date": "2026-04-01",
+            "expiry": "2029-11-14",
+            "manufacturer": "jk"
+        },
+        "previous_hash": "d14fec8151378690315805ee0ff0a190cc222ee8163749217322495da2189a1d",
+        "hash": "eaaa8e22e7b4a88706d8711a866c7740f9324d40bcc7d81a9428d9057b458e08"
+    },
+    {
+        "index": 24,
+        "timestamp": "2026-04-22 12:51:38",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-35551C1E",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune, Maharashtra, India",
+            "handler": "Jyuth"
+        },
+        "previous_hash": "eaaa8e22e7b4a88706d8711a866c7740f9324d40bcc7d81a9428d9057b458e08",
+        "hash": "52838a09dc991045adab83f8b3878b9b008e0c929cb0d5b781f6f128a0ea5fe9"
+    },
+    {
+        "index": 25,
+        "timestamp": "2026-04-22 17:26:28",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-0E7AF77F",
+            "name": "Paracetemol",
+            "batch": "MED-4321",
+            "mfg_date": "2026-04-02",
+            "expiry": "2026-04-30",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "52838a09dc991045adab83f8b3878b9b008e0c929cb0d5b781f6f128a0ea5fe9",
+        "hash": "f5e23cd21a1268aa7e84b3050648c9756257ce6ba3db541f10df79575979782e"
+    },
+    {
+        "index": 26,
+        "timestamp": "2026-04-22 17:30:55",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-0E7AF77F",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Hemanya"
+        },
+        "previous_hash": "f5e23cd21a1268aa7e84b3050648c9756257ce6ba3db541f10df79575979782e",
+        "hash": "0545b5ba7ad6b7c4ab0032b8027ac8ca2bb1928b868380d38f29a9d0db857a70"
+    },
+    {
+        "index": 27,
+        "timestamp": "2026-04-22 17:36:18",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-FC595743",
+            "name": "Champak",
+            "batch": "MED54",
+            "mfg_date": "2026-04-01",
+            "expiry": "2029-10-16",
+            "manufacturer": "ChampakLal"
+        },
+        "previous_hash": "0545b5ba7ad6b7c4ab0032b8027ac8ca2bb1928b868380d38f29a9d0db857a70",
+        "hash": "56aefec8860aa25ecfa4188938ae521f4cdeb2c9c9e89fa70f9aefe2952156c5"
+    },
+    {
+        "index": 28,
+        "timestamp": "2026-04-22 17:40:15",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-AB9E7704",
+            "name": "Champak",
+            "batch": "MED-4321",
+            "mfg_date": "2026-04-02",
+            "expiry": "2026-04-26",
+            "manufacturer": "SunPharma"
+        },
+        "previous_hash": "56aefec8860aa25ecfa4188938ae521f4cdeb2c9c9e89fa70f9aefe2952156c5",
+        "hash": "cf04594c3b9c80c45396cd960acfeff675a9c606d8cc7561e0012e63790a2f59"
+    },
+    {
+        "index": 29,
+        "timestamp": "2026-04-22 17:54:42",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-DA9F744D",
+            "name": "IBUPROFIN",
+            "batch": "MED786",
+            "mfg_date": "2026-04-01",
+            "expiry": "2027-02-22",
+            "manufacturer": "HemaPharmerer"
+        },
+        "previous_hash": "cf04594c3b9c80c45396cd960acfeff675a9c606d8cc7561e0012e63790a2f59",
+        "hash": "b657e16b8f5fb71d0018f4a1c6126f572e05b42d641ad43cfe5fe260c67b619e"
+    },
+    {
+        "index": 30,
+        "timestamp": "2026-04-22 17:55:39",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-DA9F744D",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Hemanya Gillurkar"
+        },
+        "previous_hash": "b657e16b8f5fb71d0018f4a1c6126f572e05b42d641ad43cfe5fe260c67b619e",
+        "hash": "dd2266d672c04719b8a4a45888489fb0745520c4485361bb59dc84c3b4cc0750"
+    },
+    {
+        "index": 31,
+        "timestamp": "2026-04-23 10:55:56",
+        "data": {
+            "type": "REGISTRATION",
+            "medicine_id": "MED-AC38AC02",
+            "name": "dolo",
+            "batch": "med24",
+            "mfg_date": "2026-04-08",
+            "expiry": "2026-04-30",
+            "manufacturer": "sunpharma"
+        },
+        "previous_hash": "dd2266d672c04719b8a4a45888489fb0745520c4485361bb59dc84c3b4cc0750",
+        "hash": "4ce7b3e89f997bdb24e567d8fb6d2b9d1b6863d6e1a4c793222e192cd368816f"
+    },
+    {
+        "index": 32,
+        "timestamp": "2026-04-23 10:57:09",
+        "data": {
+            "type": "SUPPLY_UPDATE",
+            "medicine_id": "MED-AC38AC02",
+            "stage": "DISTRIBUTOR",
+            "location": "Pune City Subdistrict, Maharashtra, India",
+            "handler": "Hemanya"
+        },
+        "previous_hash": "4ce7b3e89f997bdb24e567d8fb6d2b9d1b6863d6e1a4c793222e192cd368816f",
+        "hash": "d2f00eff3329be661956df2dacd77ff00856fc331f26f368e8258d4f4c658670"
+    }
+]

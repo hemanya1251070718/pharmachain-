@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Integrity</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    body { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); }
+    .integrity-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(25,118,210,0.2);
+        border-top: 5px solid #1976d2;
+    }
+    .block-item {
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        border-left: 5px solid #388e3c;
+        background: #f1f8e9;
+        transition: 0.3s;
+    }
+    .block-item:hover { transform: translateX(5px); }
+    .block-item.tampered {
+        border-left: 5px solid #d32f2f;
+        background: #ffebee;
+    }
+    .hash-text {
+        font-family: monospace;
+        font-size: 0.75rem;
+        color: #666;
+        word-break: break-all;
+    }
+    .scanning {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+    .result-banner {
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        display: none;
+    }
+    .valid-banner {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 2px solid #388e3c;
+    }
+    .invalid-banner {
+        background: #ffebee;
+        color: #c62828;
+        border: 2px solid #d32f2f;
+    }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark px-4">
+    <a class="navbar-brand fw-bold" href="index.html">💊 PharmaChain</a>
+    <div class="ms-auto">
+        <a href="index.html" class="text-white m-2">Home</a>
+        <a href="register.html" class="text-white m-2">Register</a>
+        <a href="update.html" class="text-white m-2">Update</a>
+        <a href="verify.html" class="text-white m-2">Verify</a>
+        <a href="integrity.html" class="text-white m-2 active-link">Integrity</a>
+        <a href="timeline.html" class="text-white m-2">Blockchain</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="integrity-card">
+
+                <h3 style="color:#1976d2;font-weight:bold;margin-bottom:5px;">
+                    🔐 Blockchain Integrity Check
+                </h3>
+                <p style="color:#666;margin-bottom:25px;">
+                    Verify that no data has been tampered with
+                </p>
+
+                <button onclick="runCheck()" class="btn btn-primary w-100 mb-4"
+                        style="padding:15px;font-size:1.1rem;">
+                    🔍 Run Integrity Check
+                </button>
+
+                <!-- Scanning animation -->
+                <div class="scanning" id="scanning">
+                    <div class="spinner-border text-primary mb-3"></div>
+                    <p style="color:#1976d2;font-weight:bold;">
+                        Scanning all blocks...
+                    </p>
+                </div>
+
+                <!-- Result banner -->
+                <div class="result-banner" id="resultBanner"></div>
+
+                <!-- Stats row -->
+                <div id="statsRow" style="display:none;margin-bottom:20px;">
+                    <div style="display:flex;gap:15px;flex-wrap:wrap;">
+                        <div style="flex:1;background:#e3f2fd;padding:15px;
+                                    border-radius:10px;text-align:center;
+                                    min-width:120px;">
+                            <div style="font-size:1.8rem;font-weight:bold;
+                                        color:#1976d2;" id="totalBlocks">0</div>
+                            <div style="color:#666;font-size:0.9rem;">Total Blocks</div>
+                        </div>
+                        <div style="flex:1;background:#e8f5e9;padding:15px;
+                                    border-radius:10px;text-align:center;
+                                    min-width:120px;">
+                            <div style="font-size:1.8rem;font-weight:bold;
+                                        color:#388e3c;" id="validBlocks">0</div>
+                            <div style="color:#666;font-size:0.9rem;">Valid Blocks</div>
+                        </div>
+                        <div style="flex:1;background:#fff3e0;padding:15px;
+                                    border-radius:10px;text-align:center;
+                                    min-width:120px;">
+                            <div style="font-size:1.8rem;font-weight:bold;
+                                        color:#e65100;" id="medicines">0</div>
+                            <div style="color:#666;font-size:0.9rem;">Medicines</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block list -->
+                <div id="blockList"></div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Blockchain Integrity Powered by SHA-256</p>
+</footer>
+
+<script>
+const SERVER = window.location.origin;
+
+async function runCheck() {
+    // Show scanning animation
+    document.getElementById("scanning").style.display = "block";
+    document.getElementById("blockList").innerHTML = "";
+    document.getElementById("resultBanner").style.display = "none";
+    document.getElementById("statsRow").style.display = "none";
+
+    try {
+        // Call integrity check
+        const intRes  = await fetch(`${SERVER}/api/integrity`);
+        const intData = await intRes.json();
+
+        // Call full chain to display blocks
+        const chainRes  = await fetch(`${SERVER}/api/chain`);
+        const chainData = await chainRes.json();
+
+        // Call stats
+        const statsRes  = await fetch(`${SERVER}/api/stats`);
+        const statsData = await statsRes.json();
+
+        // Hide scanning
+        document.getElementById("scanning").style.display = "none";
+
+        // Show result banner
+        const banner = document.getElementById("resultBanner");
+        banner.style.display = "block";
+
+        if (intData.valid) {
+            banner.className = "result-banner valid-banner";
+            banner.innerHTML = `✅ BLOCKCHAIN INTACT — All ${intData.total_blocks} blocks verified!`;
+        } else {
+            banner.className = "result-banner invalid-banner";
+            banner.innerHTML = `❌ TAMPERING DETECTED — Blockchain integrity failed!`;
+        }
+
+        // Show stats
+        if (statsData.success) {
+            document.getElementById("statsRow").style.display = "block";
+            document.getElementById("totalBlocks").textContent = intData.total_blocks;
+            document.getElementById("validBlocks").textContent = intData.valid ? intData.total_blocks : "?";
+            document.getElementById("medicines").textContent = statsData.stats.total_medicines;
+        }
+
+        // Show each block
+        const blockList = document.getElementById("blockList");
+        if (chainData.success) {
+            blockList.innerHTML = "<h6 style='color:#1976d2;margin-bottom:15px;'>📦 Block Explorer:</h6>";
+            chainData.chain.forEach((block, i) => {
+                const isGenesis = block.data.type === "GENESIS";
+                const label = isGenesis ? "🌱 Genesis Block"
+                    : block.data.type === "REGISTRATION"
+                        ? `💊 Medicine: ${block.data.name}`
+                        : `🚚 ${block.data.stage}: ${block.data.location}`;
+
+                blockList.innerHTML += `
+                <div class="block-item">
+                    <div style="display:flex;justify-content:space-between;
+                                align-items:center;margin-bottom:8px;">
+                        <strong style="color:#1976d2;">Block #${block.index}</strong>
+                        <span style="background:#e8f5e9;color:#2e7d32;
+                                     padding:3px 10px;border-radius:20px;
+                                     font-size:0.8rem;">✅ Valid</span>
+                    </div>
+                    <div style="color:#333;margin-bottom:5px;">${label}</div>
+                    <div style="color:#888;font-size:0.85rem;">🕒 ${block.timestamp}</div>
+                    <div class="hash-text">🔐 ${block.hash}</div>
+                </div>`;
+            });
+        }
+
+    } catch(err) {
+        document.getElementById("scanning").style.display = "none";
+        document.getElementById("blockList").innerHTML = `
+        <div class="alert alert-warning">
+            ⚠️ Cannot connect to server. Make sure app.py is running.
+        </div>`;
+    }
+}
+</script>
+
+</body>
+</html>

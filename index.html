@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaChain</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:Arial; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1a237e;}
+
+.navbar{background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.1);}
+
+.navbar-brand{
+font-family: 'Trebuchet MS', 'Segoe UI', sans-serif !important;
+font-size: 1.8rem !important;
+font-weight: 900 !important;
+color: #ffffff !important;
+letter-spacing: 0.5px;
+text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+transition: all 0.3s ease;
+}
+
+.navbar-brand:hover{
+color: #bbdefb !important;
+text-shadow: 0 2px 8px rgba(0,0,0,0.3); 
+}
+
+.hero{
+position: relative;
+height: 100vh;
+overflow: hidden;
+}
+
+.hero video{
+width:100%;
+height:100%;
+object-fit:contain;
+object-position: 10% 50%;
+}
+
+.hero-content{   
+text-align:center;
+color: #1a237e;
+background: rgba(255,255,255,0.9);
+padding:40px;
+border-radius:15px;
+margin: 20px auto;
+max-width: 800px;
+}
+
+.about{
+padding:80px 50px;
+text-align:center;
+background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(200,220,250,0.7) 100%);
+color: #1a237e;
+min-height: 60vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+
+.about h2{
+font-size: 2.5rem;
+margin-bottom: 30px;
+color: #1976d2;
+text-shadow: 0 0 10px rgba(25, 118, 210, 0.3);
+font-weight: bold;
+}
+
+.about p{
+font-size: 1.1rem;
+line-height: 1.8;
+max-width: 700px;
+color: #0d47a1;
+background: rgba(255, 255, 255, 0.8);
+padding: 30px;
+border-radius: 10px;
+border-left: 4px solid #1976d2;
+box-shadow: 0 4px 15px rgba(25, 118, 210, 0.15);
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark px-4">
+<span class="navbar-brand fw-bold">💊 PharmaChain</span>
+
+<div class="ms-auto">
+<a href="index.html"    class="text-white m-2">Home</a>
+<a href="login.html"   class="text-white m-2">Register</a>
+<a href="login.html"   class="text-white m-2">Update</a>
+<a href="login.html"   class="text-white m-2">Verify</a>
+<a href="timeline.html" class="text-white m-2">Blockchain</a>
+<a href="integrity.html" class="text-white m-2">Integrity</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+<video autoplay loop controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<div class="hero-content animate__animated animate__fadeInDown">
+<h1>Secure Medicine Tracking</h1>
+<p>Powered by Blockchain Technology</p>
+
+<a href="login.html" class="btn btn-primary m-2 animate__animated animate__zoomIn">Register</a>
+<a href="login.html" class="btn btn-warning m-2 animate__animated animate__zoomIn">Update</a>
+<a href="login.html" class="btn btn-success m-2 animate__animated animate__zoomIn">Verify</a>
+<a href="timeline.html" class="btn btn-dark m-2 animate__animated animate__zoomIn">Blockchain</a>
+
+</div>
+
+<!-- IMAGE SLIDER -->
+<div class="image-slider container my-5">
+  <h2 class="text-center mb-4">Featured Images</h2>
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <!-- Backend developers can add carousel-item divs here with images -->
+      <div class="carousel-item active">
+        <img src="https://via.placeholder.com/800x400?text=Image+1" class="d-block w-100" alt="Placeholder Image 1">
+      </div>
+      <div class="carousel-item">
+        <img src="https://via.placeholder.com/800x400?text=Image+2" class="d-block w-100" alt="Placeholder Image 2">
+      </div>
+      <div class="carousel-item">
+        <img src="https://via.placeholder.com/800x400?text=Image+3" class="d-block w-100" alt="Placeholder Image 3">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about">
+
+<h2>About the System</h2>
+
+<p>
+This system is a Blockchain-based Pharmaceutical Tracking platform designed to prevent counterfeit medicines.
+Each medicine is assigned a unique ID and QR code, enabling secure tracking and verification across the supply chain.
+</p>
+
+</div>
+
+<!-- STATISTICS -->
+<div class="stats">
+<div class="stat-box">
+<div class="stat-number">24/7</div>
+<div class="stat-label">Support Available</div>
+</div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+<h2>Why Choose PharmaChain?</h2>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center;">
+
+<div class="feature-card" style="max-width: 300px;">
+<h3>🔒 Secure Tracking</h3>
+<p>Real-time tracking of medicines from manufacturer to pharmacy with blockchain encryption</p>
+</div>
+
+<div class="feature-card" style="max-width: 300px;">
+<h3>✅ Verification</h3>
+<p>Instantly verify if a medicine is genuine using QR codes and medicine IDs</p>
+</div>
+
+<div class="feature-card" style="max-width: 300px;">
+<h3>🔗 Blockchain</h3>
+<p>Immutable ledger system ensures transparency and prevents tampering</p>
+</div>
+
+<div class="feature-card" style="max-width: 300px;">
+<h3>📱 Easy Registration</h3>
+<p>Simple registration process for medicines with automatic QR code generation</p>
+</div>
+
+<div class="feature-card" style="max-width: 300px;">
+<h3>🛡️ Anti-Counterfeit</h3>
+<p>Advanced detection system to identify and flag fake medicines immediately</p>
+</div>
+
+<div class="feature-card" style="max-width: 300px;">
+<h3>📊 Analytics</h3>
+<p>Track supply chain movements and generate detailed reports for compliance</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- FAQ SECTION -->
+<div class="faq">
+
+<h2>Frequently Asked Questions</h2>
+
+<!-- CHATBOT -->
+<div class="chatbot-widget mb-4">
+  <button id="chat-toggle" class="btn btn-primary d-flex align-items-center">
+    <span class="me-2">💬</span>
+    <span>Chat with us</span>
+  </button>
+
+  <div id="chat-panel" class="mt-3 p-3" style="display:none; border:1px solid #ddd; background:#f9f9f9; border-radius:10px;">
+    <div class="input-group mb-3">
+      <input type="text" id="question-input" class="form-control" placeholder="Type your question here...">
+      <button class="btn btn-primary" id="ask-btn">Ask</button>
+    </div>
+    <div id="typing-indicator" class="mb-2" style="display:none; font-style: italic; color: #666;">🤖 Bot is typing...</div>
+    <div id="chat-messages" style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; background: #fff;"></div>
+  </div>
+</div>
+
+<div class="faq-item">
+<h4>❓ How do I register a medicine?</h4>
+<p>Visit the Register page, enter the batch number, and the system will generate a unique medicine ID with a QR code</p>
+</div>
+
+<div class="faq-item">
+<h4>❓ How can I verify if a medicine is genuine?</h4>
+<p>Use the Verify page, scan the QR code or enter the medicine ID to check if it's registered in our blockchain system</p>
+</div>
+
+<div class="faq-item">
+<h4>❓ What information is stored in the blockchain?</h4>
+<p>The blockchain stores medicine ID, batch number, manufacturer info, distributor, and pharmacy details for complete traceability</p>
+</div>
+
+<div class="faq-item">
+<h4>❓ Is my data secure?</h4>
+<p>Yes! All data is encrypted and stored on a distributed blockchain network, ensuring maximum security and privacy</p>
+</div>
+
+<div class="faq-item">
+<h4>❓ Can I track medicine in real-time?</h4>
+<p>Yes, visit the Blockchain page to see the complete journey of any medicine through the supply chain</p>
+</div>
+
+</div>
+
+<!-- POLICY MODAL -->
+<div id="policy-modal" class="policy-modal" aria-hidden="true">
+  <div class="policy-box">
+    <button type="button" class="policy-close" aria-label="Close policy popup">×</button>
+    <h2 id="policy-title">Policy</h2>
+    <div id="policy-content" class="policy-content"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>
+<a href="#" data-policy="privacy">Privacy Policy</a> | 
+<a href="#" data-policy="terms">Terms of Service</a> | 
+<a href="#" data-policy="contact">Contact Us</a>
+</p>
+<p>Secure Medicine Tracking Through Blockchain</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ALL Q&A DATA
+  const qaData = [
+    ["What is a medicine?", "A medicine is a substance used to diagnose, cure, treat, or prevent disease. It can be in the form of tablets, capsules, syrups, injections, or creams."],
+    ["What is a generic medicine?", "A generic medicine contains the same active ingredient as a branded drug but is sold under its chemical name. It is usually cheaper than the branded version."],
+    ["What is a branded medicine?", "A branded medicine is a drug sold under a proprietary name by the company that originally developed it. It typically costs more than its generic equivalent."],
+    ["What is an active pharmaceutical ingredient?", "An API is the biologically active component in a medicine that produces the intended therapeutic effect on the patient."],
+    ["What is an excipient?", "An excipient is an inactive substance in a medicine that serves as a carrier for the active ingredient, such as fillers, binders, or preservatives."],
+    ["What is a drug interaction?", "A drug interaction occurs when one medicine affects the activity of another when both are taken together, which can increase or decrease the effect or cause harmful side effects."],
+    ["What is a side effect?", "A side effect is an unintended effect of a medicine that occurs alongside the desired therapeutic effect, such as nausea, dizziness, or rash."],
+    ["What is the difference between a tablet and capsule?", "A tablet is a solid compressed form of medicine, while a capsule is a gelatin shell containing powder or liquid medicine inside."],
+    ["What is a controlled substance?", "A controlled substance is a drug regulated by the government due to its potential for abuse or addiction, such as opioids, benzodiazepines, or stimulants."],
+    ["What is an over the counter medicine?", "An OTC medicine can be purchased without a prescription, such as paracetamol, antacids, or cough syrups."],
+    ["What is a prescription medicine?", "A prescription medicine can only be obtained with a doctor's written prescription due to its potency, risk of side effects, or potential for misuse."],
+    ["What is drug bioavailability?", "Bioavailability is the proportion of a drug that enters the bloodstream and reaches the site of action when introduced into the body."],
+    ["What is the half life of a drug?", "The half-life of a drug is the time it takes for the concentration of the drug in the bloodstream to reduce by half."],
+    ["What is a vaccine?", "A vaccine is a biological preparation that provides immunity to a specific disease by stimulating the immune system to recognize and fight the pathogen."],
+    ["What is an antibiotic?", "An antibiotic is a medicine used to treat bacterial infections by killing bacteria or stopping their growth. Examples include amoxicillin and ciprofloxacin."],
+    ["What is antibiotic resistance?", "Antibiotic resistance occurs when bacteria evolve to survive exposure to antibiotics, making infections harder to treat and more dangerous."],
+    ["What is a placebo?", "A placebo is an inactive substance given to a patient that has no direct therapeutic effect but may produce a perceived improvement due to psychological factors."],
+    ["What is drug tolerance?", "Drug tolerance is when a patient's response to a medicine decreases over time, requiring higher doses to achieve the same effect."],
+    ["What is a Schedule H drug?", "Schedule H drugs are prescription-only medicines in India that cannot be sold without a valid doctor's prescription, as listed under the Drugs and Cosmetics Act."],
+    ["What is Good Manufacturing Practice?", "GMP is a system of regulations ensuring that pharmaceutical products are consistently produced and controlled according to quality standards to minimize risks to patients."],
+    ["What is a batch number?", "A batch number is a unique identifier assigned to a specific quantity of medicine produced in one manufacturing run, used for tracking and recalls."],
+    ["What is an expiry date?", "The expiry date is the date after which the manufacturer cannot guarantee the medicine's safety or effectiveness, determined through stability testing."],
+    ["What is a drug recall?", "A drug recall is the removal of a medicine from the market when it is found to be defective, contaminated, mislabeled, or potentially harmful."],
+    ["What is a counterfeit medicine?", "A counterfeit medicine is a fraudulently mislabeled medicine that may contain the wrong ingredients, insufficient active ingredient, or no active ingredient at all."],
+    ["How do counterfeit medicines enter the supply chain?", "Counterfeit medicines enter through weak regulatory oversight, corrupt distributors, unlicensed online pharmacies, and complex international supply chains with poor traceability."],
+    ["What are the health risks of counterfeit medicines?", "Counterfeit medicines can cause treatment failure, serious adverse reactions, antibiotic resistance, and death due to wrong ingredients or incorrect doses."],
+    ["What is a substandard medicine?", "A substandard medicine fails to meet its quality specifications, such as having too little active ingredient, even if it is not intentionally fraudulent."],
+    ["What is a falsified medicine?", "A falsified medicine is one where the identity, composition, or source has been deliberately misrepresented, regardless of whether it contains harmful ingredients."],
+    ["What is pharmacovigilance?", "Pharmacovigilance is the science and activities relating to the detection, assessment, understanding, and prevention of adverse effects or any other medicine-related problems."],
+    ["What is a pharmaceutical supply chain?", "A pharmaceutical supply chain is the sequence of organizations, processes, and resources involved in getting a medicine from its manufacturer to the end patient."],
+    ["What is cold chain management?", "Cold chain management ensures temperature-sensitive medicines like vaccines are stored and transported within required temperature ranges to maintain potency."],
+    ["What is serialization in pharmaceuticals?", "Serialization assigns a unique identifier to each individual medicine package to enable tracking and tracing throughout the supply chain."],
+    ["What is track and trace?", "Track and trace is a system that records the movement of medicines through the supply chain so that any package can be located and its history retrieved at any time."],
+    ["What is a drug shortage?", "A drug shortage is a supply problem where the total market supply of a medicine does not meet the current demand, potentially affecting patient care."],
+    ["What is FIFO in medicine storage?", "FIFO stands for First In First Out, a stock management principle where medicines received first are dispensed first to minimize expiry and wastage."],
+    ["What is a hospital formulary?", "A hospital formulary is an approved list of medicines available for use within a hospital, selected based on clinical effectiveness, safety, and cost."],
+    ["What is clinical pharmacy?", "Clinical pharmacy is a health science specialty where pharmacists provide patient care to optimize medicine therapy and promote health and wellness."],
+    ["What is a medication error?", "A medication error is any preventable event that may cause inappropriate medicine use or patient harm, such as wrong dose, wrong drug, or wrong patient."],
+    ["What is an adverse drug reaction?", "An adverse drug reaction is a harmful and unintended response to a medicine at doses normally used for treatment, prevention, or diagnosis of a disease."],
+    ["What is polypharmacy?", "Polypharmacy refers to the simultaneous use of multiple medicines by a single patient, which increases the risk of drug interactions and adverse effects."],
+    ["What is rational drug use?", "Rational drug use means patients receive medicines appropriate to their clinical needs, in doses that meet their individual requirements, for an adequate period, at the lowest cost."],
+    ["What is a QR code on medicine?", "A QR code on medicine packaging stores the medicine's unique ID, batch number, and other details that can be scanned for instant verification."],
+    ["What is RFID in pharmaceutical tracking?", "RFID uses radio waves to wirelessly read electronic tags attached to medicine packages, enabling automated tracking without line-of-sight scanning."],
+    ["What is the Drugs and Cosmetics Act?", "The Drugs and Cosmetics Act 1940 is the primary legislation in India governing the import, manufacture, distribution, and sale of drugs and cosmetics."],
+    ["What is CDSCO?", "CDSCO stands for Central Drugs Standard Control Organisation, the national regulatory body for pharmaceuticals and medical devices in India."],
+    ["What is a drug license?", "A drug license is a legal authorization issued by drug control authorities allowing an entity to manufacture, sell, distribute, or import medicines."],
+    ["What is Good Distribution Practice?", "GDP is a quality standard that ensures medicines are consistently stored, transported, and handled under suitable conditions as required by the marketing authorization."],
+    ["What is an essential medicines list?", "An essential medicines list contains the minimum medicines needed to satisfy priority healthcare needs of a population, maintained by WHO and national governments."],
+    ["What is WHO prequalification?", "WHO prequalification is a service provided by WHO to assess whether medicines meet acceptable standards of quality, safety, and efficacy for international procurement."],
+    ["What is an electronic health record?", "An EHR is a digital version of a patient's medical history maintained by healthcare providers, including prescriptions, lab results, and treatment history."],
+    ["What is e-prescribing?", "E-prescribing is the electronic transmission of a prescription from a doctor directly to a pharmacy, reducing errors from handwriting and enabling faster dispensing."],
+    ["What is a pharmacy information system?", "A pharmacy information system is software used to manage all pharmacy functions including inventory, dispensing, billing, and patient medication records."],
+    ["What is drug diversion?", "Drug diversion is the transfer of legally prescribed controlled substances from the intended patient to another person for illicit use."],
+    ["What is antibiotic stewardship?", "Antibiotic stewardship is a coordinated program that promotes the appropriate use of antibiotics to improve patient outcomes and reduce antibiotic resistance."],
+    ["What is therapeutic drug monitoring?", "Therapeutic drug monitoring measures drug levels in a patient's blood to ensure they remain within the therapeutic range for maximum effectiveness and minimum toxicity."],
+    ["What is a biosimilar?", "A biosimilar is a biological medicine highly similar to an already approved biological drug, with no clinically meaningful differences in safety and effectiveness."],
+    ["What is pharmaceutical cold storage?", "Pharmaceutical cold storage is a temperature-controlled facility used to store medicines that require refrigeration, typically between 2 and 8 degrees Celsius."],
+    ["What is a wholesale drug dealer?", "A wholesale drug dealer is a licensed entity that purchases large quantities of medicines from manufacturers and sells them to retailers, hospitals, or pharmacies."],
+    ["What is last mile delivery in pharmaceuticals?", "Last-mile delivery refers to the final step of getting medicines from a distribution center or pharmacy to the patient, which is often the most challenging part."],
+    ["What is medicine adulteration?", "Medicine adulteration is the deliberate addition of inferior, harmful, or unauthorized substances to a medicine to reduce cost or increase weight."],
+    ["What is tamper evident packaging?", "Tamper-evident packaging has features that visibly show whether a medicine package has been opened or altered before reaching the patient."],
+    ["What is a drug information center?", "A drug information center is a specialized unit in hospitals or pharmacy schools that provides evidence-based answers to drug-related queries from healthcare professionals."],
+    ["What is medication reconciliation?", "Medication reconciliation is the process of comparing a patient's current medicines against newly prescribed ones to avoid discrepancies and errors."],
+    ["What is a drug allergy?", "A drug allergy is an immune system reaction to a medicine that may range from mild rash to life-threatening anaphylaxis, requiring the drug to be avoided."],
+    ["What is pharmaceutical distribution?", "Pharmaceutical distribution is the process of moving medicines from manufacturers to patients through a network of wholesalers, distributors, and pharmacies."],
+    ["What is a marketing authorization?", "A marketing authorization is official regulatory approval allowing a medicine to be sold in a particular country after demonstrating safety, efficacy, and quality."],
+    ["What is post market surveillance?", "Post-market surveillance is the ongoing monitoring of medicines after they are approved and released to detect safety issues not identified during clinical trials."],
+    ["How can a patient identify a counterfeit medicine?", "Patients can check packaging for spelling errors, verify the QR code, purchase only from licensed pharmacies, and check the manufacturer's authenticity portal."],
+    ["How can I register a medicine?", "Visit the Register page, enter the batch number, medicine name, and manufacturer. The system will generate a unique medicine ID with a QR code automatically."],
+    ["How can I verify if a medicine is genuine?", "Use the Verify page, enter the medicine ID or scan the QR code to check if it is registered in our blockchain system and view its full history."],
+    ["What information is stored in the blockchain?", "The blockchain stores medicine ID, batch number, manufacturer info, distributor, pharmacy details, and timestamps for complete traceability."],
+    ["Is my data secure on PharmaChain?", "Yes. All data is stored on an immutable blockchain ledger. Once recorded, entries cannot be altered or deleted, ensuring maximum security."],
+    ["Can I track medicine in real time?", "Yes. Visit the Blockchain page to see the complete journey of any medicine through the supply chain from manufacturer to pharmacy."],
+    ["What is blockchain technology?", "Blockchain is a decentralized digital ledger that records transactions across many computers so that records cannot be altered retroactively."],
+    ["How does PharmaChain prevent fake medicines?", "PharmaChain assigns every medicine a unique ID and QR code recorded on the blockchain. Any medicine not found in the system is immediately flagged as fake."],
+  ];
+
+  // SUGGESTED QUESTIONS shown when chatbot opens
+  const suggestedQuestions = [
+    "What is a counterfeit medicine?",
+    "How can I verify if a medicine is genuine?",
+    "How can I register a medicine?",
+    "What is a batch number?",
+    "Can I track medicine in real time?",
+    "What is blockchain technology?",
+    "What is an antibiotic?",
+    "How does PharmaChain prevent fake medicines?",
+    "What is medicine adulteration?",
+  ];
+
+  // SMART MATCHING ENGINE
+  const stopWords = new Set([
+    "what","is","a","an","the","how","does","do","are","can","why",
+    "when","where","who","which","in","of","to","for","and","or",
+    "it","its","be","by","at","on","with","this","that","as","from","if"
+  ]);
+
+  function getKeywords(text) {
+    return text.toLowerCase()
+      .replace(/[^a-z0-9 ]/g, "")
+      .split(" ")
+      .filter(w => w.length > 2 && !stopWords.has(w));
+  }
+
+  function findBestAnswer(userInput) {
+    const userWords = getKeywords(userInput);
+    if (userWords.length === 0) return null;
+
+    let bestScore = 0;
+    let bestAnswer = null;
+
+    qaData.forEach(([question, answer]) => {
+      const qWords = getKeywords(question);
+      const aWords = getKeywords(answer);
+      const allWords = new Set([...qWords, ...aWords]);
+
+      let score = 0;
+      userWords.forEach(word => {
+        if (allWords.has(word)) score += 2;
+        else {
+          allWords.forEach(w => {
+            if (w.includes(word) || word.includes(w)) score += 1;
+          });
+        }
+      });
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestAnswer = answer;
+      }
+    });
+
+    return bestScore >= 2 ? bestAnswer : null;
+  }
+
+  // GET DOM ELEMENTS
+  const questionInput = document.getElementById('question-input');
+  const askBtn = document.getElementById('ask-btn');
+  const chatMessages = document.getElementById('chat-messages');
+  const typingIndicator = document.getElementById('typing-indicator');
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatPanel = document.getElementById('chat-panel');
+
+  // BUILD SUGGESTED QUESTIONS UI
+  // This creates a row of clickable buttons inside the chat panel
+  // They disappear after the first message is sent
+  const suggestionsContainer = document.createElement('div');
+  suggestionsContainer.id = 'suggestions-container';
+  suggestionsContainer.style.cssText = `
+    margin-bottom: 12px;
+    padding: 10px;
+    background: #f0f7ff;
+    border-radius: 10px;
+    border: 1px solid #bbdefb;
+  `;
+
+  const suggestionsLabel = document.createElement('p');
+  suggestionsLabel.textContent = '💡 Try asking:';
+  suggestionsLabel.style.cssText = `
+    font-size: 12px;
+    color: #1565c0;
+    font-weight: bold;
+    margin: 0 0 8px 0;
+  `;
+  suggestionsContainer.appendChild(suggestionsLabel);
+
+  const suggestionsGrid = document.createElement('div');
+  suggestionsGrid.style.cssText = `
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  `;
+
+  suggestedQuestions.forEach(q => {
+    const btn = document.createElement('button');
+    btn.textContent = q;
+    btn.style.cssText = `
+      background: white;
+      border: 1px solid #90caf9;
+      color: #1565c0;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      line-height: 1.4;
+    `;
+    btn.onmouseover = () => {
+      btn.style.background = '#1976d2';
+      btn.style.color = 'white';
+      btn.style.borderColor = '#1976d2';
+    };
+    btn.onmouseout = () => {
+      btn.style.background = 'white';
+      btn.style.color = '#1565c0';
+      btn.style.borderColor = '#90caf9';
+    };
+    // When user clicks a suggestion, it auto-fills and sends
+    btn.onclick = () => {
+      questionInput.value = q;
+      hideSuggestions();
+      askBtn.click();
+    };
+    suggestionsGrid.appendChild(btn);
+  });
+
+  suggestionsContainer.appendChild(suggestionsGrid);
+
+  // Insert suggestions above the input box inside chat panel
+  const inputGroup = chatPanel.querySelector('.input-group');
+  chatPanel.insertBefore(suggestionsContainer, inputGroup);
+
+  function hideSuggestions() {
+    if (suggestionsContainer) {
+      suggestionsContainer.style.transition = 'opacity 0.3s';
+      suggestionsContainer.style.opacity = '0';
+      setTimeout(() => suggestionsContainer.style.display = 'none', 300);
+    }
+  }
+
+  // TOGGLE CHAT OPEN / CLOSE
+  let chatOpened = false;
+
+  chatToggle.addEventListener('click', function () {
+    const isOpen = chatPanel.style.display === 'block';
+    chatPanel.style.display = isOpen ? 'none' : 'block';
+
+    // Show suggestions fresh every time chat is opened
+    // but only if no messages have been sent yet
+    if (!isOpen && !chatOpened) {
+      suggestionsContainer.style.display = 'block';
+      suggestionsContainer.style.opacity = '1';
+    }
+
+    if (!isOpen) questionInput.focus();
+  });
+
+  // SEND MESSAGE — Enter key support
+  questionInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') askBtn.click();
+  });
+
+  askBtn.addEventListener('click', function () {
+    const userText = questionInput.value.trim();
+    if (userText === '') return;
+
+    // Hide suggestions after first real message
+    chatOpened = true;
+    hideSuggestions();
+
+    addMessage('You: ' + userText, 'user');
+    typingIndicator.style.display = 'block';
+    questionInput.value = '';
+
+    setTimeout(() => {
+      typingIndicator.style.display = 'none';
+      const answer = findBestAnswer(userText);
+      const reply = answer
+        ? answer
+        : "I don't have an answer for that yet. Try asking about medicines, counterfeit drugs, supply chain, pharmacies, or blockchain tracking.";
+      addMessage('Bot: ' + reply, 'bot');
+    }, 600);
+  });
+
+  // ADD MESSAGE TO CHAT WINDOW
+  function addMessage(text, type) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    div.style.marginBottom = '10px';
+    div.style.padding = '8px 12px';
+    div.style.borderRadius = '8px';
+    div.style.background = type === 'user' ? '#e3f2fd' : '#fff';
+    div.style.textAlign = type === 'user' ? 'right' : 'left';
+    div.style.fontSize = '14px';
+    div.style.border = '1px solid #e0e0e0';
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  // POLICY MODAL (unchanged from your original)
+  const policyModal = document.getElementById('policy-modal');
+  const policyTitle = document.getElementById('policy-title');
+  const policyContent = document.getElementById('policy-content');
+  const policyClose = document.querySelector('.policy-close');
+
+  const policies = {
+    privacy: `
+      <p><strong>Information we collect:</strong> We collect only the information needed to support medicine tracking and verification, including medicine IDs, batch numbers, manufacturer details, and verification history.</p>
+      <p><strong>How we use your data:</strong> Your data is used to secure supply chain records, verify authenticity, and help prevent counterfeit medicines.</p>
+      <p><strong>Data security:</strong> All information is stored and processed securely, with blockchain technology protecting integrity and preventing unauthorized changes.</p>
+      <p><strong>Third-party sharing:</strong> We do not sell personal data. We may share necessary information with authorized healthcare partners to support medicine verification and regulatory compliance.</p>
+      <p><strong>Contact:</strong> If you have questions about this policy, please reach out through our contact page.</p>
+    `,
+    terms: `
+      <p><strong>Acceptance of terms:</strong> By using PharmaChain, you agree to these Terms of Service and the privacy practices described in our Privacy Policy.</p>
+      <p><strong>Permitted use:</strong> You may use this service only for verifying medicine authenticity and tracking supply chain details as intended.</p>
+      <p><strong>Accuracy:</strong> We work to keep information accurate, but we cannot guarantee every record is complete or error-free.</p>
+      <p><strong>Responsibility:</strong> You are responsible for using PharmaChain lawfully and following all applicable healthcare regulations.</p>
+      <p><strong>Limitations:</strong> PharmaChain is provided as-is. We are not liable for indirect damages or losses due to misuse of the platform.</p>
+    `,
+    contact: `
+      <p><strong>Support Overview:</strong> PharmaChain provides dedicated support for manufacturers, distributors, pharmacies, and consumers to ensure smooth medicine tracking and verification.</p>
+      <p><strong>Email Support:</strong> For general queries, technical issues, or verification problems, contact us at <strong>support@pharmachain.com</strong>.</p>
+      <p><strong>Phone Support:</strong> You can reach our support team at <strong>+91 1234 56789</strong> during working hours for urgent assistance.</p>
+      <p><strong>Office Address:</strong> PharmaChain Technologies, India.</p>
+      <p><strong>Support Categories:</strong> We handle verification issues, supply chain tracking problems, technical support, and partnership or integration requests.</p>
+      <p><strong>Working Hours:</strong> Monday to Saturday, 9:00 AM to 6:00 PM. Emergency support is available for critical verification issues.</p>
+      <p><strong>Note:</strong> Before contacting support, users are advised to verify medicines using the QR code or medicine ID on the Verify page.</p>
+    `
+  };
+
+  document.querySelectorAll('[data-policy]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      const type = e.currentTarget.dataset.policy;
+      policyTitle.textContent = type === 'terms' ? 'Terms of Service' : 'Privacy Policy';
+      policyContent.innerHTML = policies[type];
+      policyModal.setAttribute('aria-hidden', 'false');
+      policyModal.classList.add('show');
+    });
+  });
+
+  policyClose.addEventListener('click', () => {
+    policyModal.setAttribute('aria-hidden', 'true');
+    policyModal.classList.remove('show');
+  });
+
+  policyModal.addEventListener('click', function (e) {
+    if (e.target === policyModal) {
+      policyModal.setAttribute('aria-hidden', 'true');
+      policyModal.classList.remove('show');
+    }
+  });
+
+});
+</script>
+
+<script>
+// Auto-redirect to login if not logged in
+// Only runs on index.html — does NOT block home page viewing
+// Change this to true if you want home page to be public
+const REQUIRE_LOGIN_FOR_HOME = false;
+
+if (REQUIRE_LOGIN_FOR_HOME) {
+    fetch('/api/me', { credentials: 'include' })
+        .then(r => r.json())
+        .then(d => { if (!d.success) window.location.href = '/login.html'; })
+        .catch(() => window.location.href = '/login.html');
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

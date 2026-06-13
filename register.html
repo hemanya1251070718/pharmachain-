@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang ="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+.register-container{
+padding: 60px 20px;
+}
+.register-card{
+background: rgba(255, 255, 255, 0.95);
+padding: 40px;
+border-radius: 15px;
+box-shadow: 0 10px 40px rgba(25, 118, 210, 0.2);
+border-top: 5px solid #1976d2;
+}
+.register-card h3{
+color: #1976d2;
+margin-bottom: 30px;
+font-weight: bold;
+}
+input::placeholder{
+color: #90caf9;
+}
+.result-card{
+background: white;
+border-left: 5px solid #388e3c;
+box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.qr-box{
+background: #f5f5f5;
+padding: 20px;
+border-radius: 10px;
+margin-top: 20px;
+}
+
+/* ── PRINT STYLES ── */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #printCertificate, #printCertificate * {
+        visibility: visible;
+    }
+    #printCertificate {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+<a class="navbar-brand fw-bold" href="index.html">💊 PharmaChain</a>
+<div class="ms-auto">
+<a href="index.html" class="text-white m-2">Home</a>
+<a href="register.html" class="text-white m-2">Register</a>
+<a href="update.html" class="text-white m-2">Update</a>
+<a href="verify.html" class="text-white m-2">Verify</a>
+<a href="integrity.html" class="text-white m-2">Integrity</a>
+<a href="timeline.html" class="text-white m-2">Blockchain</a>
+</div>
+</nav>
+
+<div class="container register-container">
+<div class="row justify-content-center">
+<div class="col-md-6">
+<div class="register-card">
+
+<h3>📋 Register Medicine</h3>
+
+<form id="form">
+<input type="text" id="batch" class="form-control mb-3" placeholder="Batch Number" required>
+<input type="text" id="medicine" class="form-control mb-3" placeholder="Medicine Name" required>
+<input type="text" id="manufacturer" class="form-control mb-3" placeholder="Manufacturer" required>
+
+<label style="color:#1976d2;font-weight:bold;">Manufacturing Date</label>
+<input type="date" id="mfg_date" class="form-control mb-3" required>
+
+<label style="color:#1976d2;font-weight:bold;">Expiry Date</label>
+<input type="date" id="expiry" class="form-control mb-3" required>
+
+<button type="submit" class="btn btn-primary w-100">🔐 Generate ID & QR Code</button>
+</form>
+
+</div>
+</div>
+</div>
+
+<div class="row justify-content-center mt-4">
+<div class="col-md-6">
+<div id="result"></div>
+</div>
+</div>
+</div>
+
+<!-- ── HIDDEN PRINT CERTIFICATE (invisible on screen, clean when printed) ── -->
+<div id="printCertificate" style="position:absolute;top:-9999px;left:-9999px;">
+    <div style="max-width:400px;margin:0 auto;font-family:Arial,sans-serif;
+                border:3px solid #1976d2;border-radius:15px;padding:30px;
+                text-align:center;">
+
+        <div style="background:#1976d2;color:white;padding:15px;
+                    border-radius:10px;margin-bottom:20px;">
+            <div style="font-size:1.5rem;font-weight:bold;">💊 PharmaChain</div>
+            <div style="font-size:0.9rem;margin-top:5px;">Blockchain Medicine Certificate</div>
+        </div>
+
+        <div style="background:#f0f7ff;padding:12px;border-radius:8px;
+                    margin-bottom:15px;border:2px solid #1976d2;">
+            <div style="color:#666;font-size:0.85rem;">Medicine ID</div>
+            <div id="printMedID" style="color:#1976d2;font-size:1.3rem;
+                                        font-weight:bold;word-break:break-all;">
+            </div>
+        </div>
+
+        <table style="width:100%;text-align:left;margin-bottom:15px;border-collapse:collapse;">
+            <tr style="border-bottom:1px solid #e3f2fd;">
+                <td style="padding:8px;color:#666;font-size:0.85rem;">💊 Medicine</td>
+                <td id="printMedName" style="padding:8px;font-weight:bold;color:#0d47a1;"></td>
+            </tr>
+            <tr style="border-bottom:1px solid #e3f2fd;">
+                <td style="padding:8px;color:#666;font-size:0.85rem;">🏭 Manufacturer</td>
+                <td id="printManufacturer" style="padding:8px;font-weight:bold;color:#0d47a1;"></td>
+            </tr>
+            <tr style="border-bottom:1px solid #e3f2fd;">
+                <td style="padding:8px;color:#666;font-size:0.85rem;">📦 Batch</td>
+                <td id="printBatch" style="padding:8px;font-weight:bold;color:#0d47a1;"></td>
+            </tr>
+            <tr style="border-bottom:1px solid #e3f2fd;">
+                <td style="padding:8px;color:#666;font-size:0.85rem;">📅 MFG Date</td>
+                <td id="printMfg" style="padding:8px;font-weight:bold;color:#0d47a1;"></td>
+            </tr>
+            <tr>
+                <td style="padding:8px;color:#666;font-size:0.85rem;">⌛ Expiry</td>
+                <td id="printExpiry" style="padding:8px;font-weight:bold;color:#d32f2f;"></td>
+            </tr>
+        </table>
+
+        <div style="background:#f5f5f5;padding:15px;border-radius:10px;margin-bottom:15px;">
+            <div style="color:#1976d2;font-weight:bold;margin-bottom:10px;">
+                📱 Scan to Verify Authenticity
+            </div>
+            <img id="printQR" src="" width="180" height="180"
+                 style="border-radius:8px;border:2px solid #1976d2;">
+        </div>
+
+        <div style="color:#888;font-size:0.75rem;border-top:1px solid #e3f2fd;padding-top:10px;">
+            ✅ Registered on PharmaChain Blockchain<br>
+            Scan QR to verify complete supply chain journey
+        </div>
+    </div>
+</div>
+
+<footer>
+<p>Protecting Your Health Through Blockchain Technology</p>
+</footer>
+
+<script>
+const SERVER = window.location.origin;
+
+document.getElementById("form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const btn = e.target.querySelector('button');
+    btn.textContent = "⏳ Registering...";
+    btn.disabled = true;
+
+    const batch        = document.getElementById("batch").value.trim();
+    const medicine     = document.getElementById("medicine").value.trim();
+    const manufacturer = document.getElementById("manufacturer").value.trim();
+    const mfg_date     = document.getElementById("mfg_date").value;
+    const expiry       = document.getElementById("expiry").value;
+
+    try {
+        const response = await fetch(`${SERVER}/api/register`, {
+            method : "POST",
+            headers: {"Content-Type": "application/json"},
+            body   : JSON.stringify({ medicine, batch, manufacturer, mfg_date, expiry })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            const med_id = result.medicine_id;
+
+            // Show result on screen
+            document.getElementById("result").innerHTML = `
+            <div class="card result-card p-4 text-center">
+                <h5 class="text-success mb-3">✅ Medicine Registered on Blockchain!</h5>
+                <div style="background:#f0f7ff;padding:15px;border-radius:8px;margin-bottom:15px;">
+                    <p><strong>Medicine ID:</strong></p>
+                    <p style="color:#1976d2;font-size:1.2rem;font-weight:bold;
+                               word-break:break-all;">${med_id}</p>
+                </div>
+                <p><strong>Medicine:</strong> ${medicine}</p>
+                <p><strong>Manufacturer:</strong> ${manufacturer}</p>
+                <p><strong>Batch:</strong> ${batch}</p>
+                <p><strong>MFG Date:</strong> ${mfg_date}</p>
+                <p><strong>Expiry Date:</strong> ${expiry}</p>
+                <p><strong>Block Added:</strong> #${result.block_index}</p>
+                <div class="qr-box">
+                    <p style="color:#1976d2;font-weight:bold;margin-bottom:10px;">
+                        QR Code — Scan to Verify:
+                    </p>
+                    <div style="display:flex;justify-content:center;">
+                        <img src="${SERVER}/api/qr/${med_id}"
+                             width="200" height="200"
+                             style="border-radius:8px;border:2px solid #1976d2;"
+                             alt="QR Code">
+                    </div>
+                </div>
+                <button onclick="printCertificate()" class="btn btn-warning mt-3 w-100">
+                    🖨️ Print QR Certificate
+                </button>
+            </div>`;
+
+            // Fill the hidden print certificate
+            document.getElementById("printMedID").textContent        = med_id;
+            document.getElementById("printMedName").textContent      = medicine;
+            document.getElementById("printManufacturer").textContent = manufacturer;
+            document.getElementById("printBatch").textContent        = batch;
+            document.getElementById("printMfg").textContent          = mfg_date;
+            document.getElementById("printExpiry").textContent       = expiry;
+            document.getElementById("printQR").src = `${SERVER}/api/qr/${med_id}`;
+
+        } else {
+            document.getElementById("result").innerHTML = `
+            <div class="alert alert-danger mt-3">
+                ❌ Registration failed: ${result.message}
+            </div>`;
+        }
+
+    } catch (err) {
+        document.getElementById("result").innerHTML = `
+        <div class="alert alert-warning mt-3">
+            ⚠️ Cannot connect to server. Make sure app.py is running.<br>
+            <small>Run: python app.py</small>
+        </div>`;
+    }
+
+    btn.textContent = "🔐 Generate ID & QR Code";
+    btn.disabled = false;
+});
+
+function printCertificate() {
+    const qrSrc    = document.getElementById("printQR").src;
+    const medID    = document.getElementById("printMedID").textContent;
+    const medName  = document.getElementById("printMedName").textContent;
+    const mfg      = document.getElementById("printMfg").textContent;
+    const expiry   = document.getElementById("printExpiry").textContent;
+    const batch    = document.getElementById("printBatch").textContent;
+    const mfr      = document.getElementById("printManufacturer").textContent;
+
+    const printWindow = window.open('', '_blank', 'width=400,height=600');
+
+    printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>PharmaChain Certificate</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                text-align: center;
+                padding: 20px;
+                margin: 0;
+            }
+            .header {
+                background: #1976d2;
+                color: white;
+                padding: 12px;
+                border-radius: 10px;
+                margin-bottom: 15px;
+            }
+            .med-id {
+                background: #f0f7ff;
+                border: 2px solid #1976d2;
+                border-radius: 8px;
+                padding: 10px;
+                color: #1976d2;
+                font-size: 1.1rem;
+                font-weight: bold;
+                margin-bottom: 12px;
+                word-break: break-all;
+            }
+            table {
+                width: 100%;
+                text-align: left;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+                font-size: 0.9rem;
+            }
+            td { padding: 6px 8px; border-bottom: 1px solid #e3f2fd; }
+            td:first-child { color: #666; }
+            td:last-child { font-weight: bold; color: #0d47a1; }
+            img {
+                border: 2px solid #1976d2;
+                border-radius: 8px;
+                margin: 10px 0;
+            }
+            .footer {
+                color: #888;
+                font-size: 0.75rem;
+                margin-top: 10px;
+                border-top: 1px solid #e3f2fd;
+                padding-top: 8px;
+            }
+            @media print {
+                body { padding: 5px; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <div style="font-size:1.3rem;font-weight:bold;">💊 PharmaChain</div>
+            <div style="font-size:0.8rem;">Blockchain Medicine Certificate</div>
+        </div>
+
+        <div class="med-id">${medID}</div>
+
+        <table>
+            <tr><td>💊 Medicine</td><td>${medName}</td></tr>
+            <tr><td>🏭 Manufacturer</td><td>${mfr}</td></tr>
+            <tr><td>📦 Batch</td><td>${batch}</td></tr>
+            <tr><td>📅 MFG Date</td><td>${mfg}</td></tr>
+            <tr><td>⌛ Expiry</td><td style="color:#d32f2f;">${expiry}</td></tr>
+        </table>
+
+        <div>📱 Scan to Verify:</div>
+        <img src="${qrSrc}" width="180" height="180">
+
+        <div class="footer">
+            ✅ Registered on PharmaChain Blockchain<br>
+            Scan QR to verify complete supply chain
+        </div>
+
+        <script>
+            window.onload = function() { window.print(); }
+        <\/script>
+    </body>
+    </html>`);
+
+    printWindow.document.close();
+}
+</script>
+
+</body>
+</html>
